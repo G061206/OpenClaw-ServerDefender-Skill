@@ -1,0 +1,10 @@
+# Local secrets/config
+*.local.json
+secrets*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store

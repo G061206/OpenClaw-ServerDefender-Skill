@@ -1,0 +1,37 @@
+{
+  "defaults": {
+    "port": 22,
+    "timeout": 15,
+    "ssh_options": [
+      "-o", "BatchMode=yes",
+      "-o", "ConnectTimeout=10",
+      "-o", "StrictHostKeyChecking=accept-new"
+    ]
+  },
+  "servers": [
+    {
+      "name": "prod-a",
+      "host": "1.2.3.4",
+      "user": "root",
+      "port": 22,
+      "groups": ["prod", "docker"],
+      "key": "~/.ssh/id_ed25519"
+    },
+    {
+      "name": "vps-b",
+      "host": "5.6.7.8",
+      "user": "ubuntu",
+      "groups": ["staging"],
+      "password": "CHANGE_ME"
+    }
+  ],
+  "checks": {
+    "quick_security": [
+      "uname -a",
+      "uptime",
+      "ps -eo pid,pcpu,pmem,comm --sort=-pcpu | head -n 8",
+      "ss -lntup | head -n 30",
+      "docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}' 2>/dev/null || true"
+    ]
+  }
+}
